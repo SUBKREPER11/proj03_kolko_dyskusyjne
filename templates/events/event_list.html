@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Zdarzenia - Kółko dyskusyjne{% endblock %}
+
+{% block content %}
+    <h1>Log zdarzeń</h1>
+    {% if user.is_authenticated %}
+        <p><a class="button" href="{% url 'events:event_create' %}">Dodaj zdarzenie</a></p>
+    {% endif %}
+    <ul class="event-list">
+        {% for event in page_obj %}
+            <li class="event-list__item">
+                <a href="{% url 'events:event_detail' pk=event.pk %}">{{ event.get_kind_display }}</a>
+                — {{ event.description }}
+                <small>({{ event.created_at }}{% if event.actor %}, {{ event.actor }}{% endif %})</small>
+            </li>
+        {% empty %}
+            <li>Brak zdarzeń.</li>
+        {% endfor %}
+    </ul>
+    {% if page_obj.has_other_pages %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Poprzednia</a>
+            {% endif %}
+            <span>Strona {{ page_obj.number }} z {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Następna</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

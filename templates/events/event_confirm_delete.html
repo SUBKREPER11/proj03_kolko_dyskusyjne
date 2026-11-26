@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Usuń zdarzenie - Kółko dyskusyjne{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Usunąć zdarzenie?</h1>
+        <p>{{ event.get_kind_display }} — {{ event.description }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="button button--danger">Usuń</button>
+            <a class="button" href="{% url 'events:event_detail' pk=event.pk %}">Anuluj</a>
+        </form>
+    </div>
+{% endblock %}

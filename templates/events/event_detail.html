@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.get_kind_display }} - Kółko dyskusyjne{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>{{ event.get_kind_display }}</h1>
+        <p>{{ event.description }}</p>
+        <p><small>Utworzono: {{ event.created_at }}{% if event.actor %} przez {{ event.actor }}{% endif %}</small></p>
+        {% if user.is_authenticated and event.actor == user or user.is_staff %}
+            <p>
+                <a class="button" href="{% url 'events:event_update' pk=event.pk %}">Edytuj</a>
+                <a class="button" href="{% url 'events:event_delete' pk=event.pk %}">Usuń</a>
+            </p>
+        {% endif %}
+        <p><a href="{% url 'events:event_list' %}">&larr; Wróć do listy</a></p>
+    </div>
+{% endblock %}

@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'boards',
     'moderation',
     'notifications',
+    'events',
 ]
 
 # Wlasny model uzytkownika (wymagany juz na etapie bazy danych,

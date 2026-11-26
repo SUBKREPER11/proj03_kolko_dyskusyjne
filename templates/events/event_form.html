@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}Nowe zdarzenie{% else %}Edycja zdarzenia{% endif %} - Kółko dyskusyjne{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>{% if is_new %}Nowe zdarzenie{% else %}Edycja zdarzenia{% endif %}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% include "accounts/_form.html" %}
+            <button type="submit" class="button">Zapisz</button>
+        </form>
+    </div>
+{% endblock %}
